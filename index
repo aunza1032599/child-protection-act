@@ -1,1 +1,621 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าหลัก — พ.ร.บ. คุ้มครองเด็ก พ.ศ. 2546</title>
 
+    <!-- Google Fonts: Sarabun และ Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- ตั้งค่าสีและฟอนต์ให้สอดคล้องกันทั้ง 4 หน้า -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                        heading: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f5fa',
+                            100: '#dce8f4',
+                            200: '#bcd4ea',
+                            500: '#2d6396',
+                            600: '#1e4b75',
+                            700: '#173a5c',
+                            800: '#122e4a',
+                            900: '#0d2238',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- สไตล์ธีมสว่าง / ถนอมสายตา / กลางคืน ที่ซิงก์ร่วมกับหน้าอื่น -->
+    <style>
+        body.theme-sepia {
+            background-color: #f4ecdc;
+            color: #3b2f21;
+        }
+        body.theme-sepia .surface-card {
+            background-color: #fcf8ef;
+            border-color: #e4d7be;
+        }
+        body.theme-sepia .surface-header {
+            background-color: rgba(244, 236, 220, 0.94);
+            border-color: #e4d7be;
+        }
+        body.theme-sepia .surface-subtle {
+            background-color: #f3e9d2;
+            border-color: #e0d1b3;
+        }
+        body.theme-sepia .text-secondary {
+            color: #6b5a46;
+        }
+
+        body.theme-dark {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        body.theme-dark .surface-card {
+            background-color: #1e293b;
+            border-color: #334155;
+        }
+        body.theme-dark .surface-header {
+            background-color: rgba(15, 23, 42, 0.94);
+            border-color: #334155;
+        }
+        body.theme-dark .surface-subtle {
+            background-color: #0f172a;
+            border-color: #334155;
+        }
+        body.theme-dark .text-secondary {
+            color: #94a3b8;
+        }
+
+        /* พื้นหลังแสงไล่เฉดแบบนุ่มนวลและแอนิเมชันเสริมความมีชีวิตชีวา */
+        body {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(45, 99, 150, 0.08) 0px, transparent 48%),
+                radial-gradient(at 100% 10%, rgba(14, 165, 233, 0.07) 0px, transparent 45%);
+            background-attachment: fixed;
+        }
+        body.theme-sepia {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(180, 130, 70, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 10%, rgba(217, 169, 95, 0.10) 0px, transparent 45%);
+        }
+        body.theme-dark {
+            background-image:
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 45%),
+                radial-gradient(at 100% 10%, rgba(129, 140, 248, 0.12) 0px, transparent 45%);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        .card-interactive {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card-interactive:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+        <!-- ส่วนต้อนรับ (Hero Banner พร้อมภาพประกอบเวกเตอร์) -->
+        <section class="rounded-3xl bg-gradient-to-br from-brand-700 via-brand-800 to-slate-900 text-white p-6 sm:p-10 shadow-xl relative overflow-hidden border border-white/10">
+            <div class="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-sky-400/15 blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 left-1/4 w-80 h-80 rounded-full bg-emerald-400/10 blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-heading font-medium backdrop-blur-sm border border-white/15">พระราชบัญญัติคุ้มครองเด็ก พ.ศ. 2546</span>
+                        <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-100 text-xs font-heading font-medium border border-emerald-300/20">หมวด 2 (มาตรา 22–29) + หมวด 9</span>
+                    </div>
+                    <h2 class="font-heading text-2xl sm:text-4xl font-bold leading-tight tracking-tight">
+                        เรียนรู้กฎหมายคุ้มครองเด็กอย่างเข้าใจง่าย ครบทั้งตัวบท กรณีศึกษา และแบบทดสอบ
+                    </h2>
+                    <p class="text-brand-100/95 text-sm sm:text-base leading-relaxed">
+                        รวบรวมบทบัญญัติสำคัญว่าด้วยหลักประโยชน์สูงสุดของเด็ก หน้าที่ผู้ปกครองและเจ้าหน้าที่ ข้อห้ามเด็ดขาด บทกำหนดโทษตามหมวด 9 และตัวอย่างกฎหมายอื่นที่มีโทษหนักกว่า พร้อมเครื่องมือช่วยอ่านและทบทวน
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="read.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-brand-800 hover:bg-brand-50 font-heading font-semibold text-sm shadow-md transition-all hover:-translate-y-0.5 active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            <span>เริ่มอ่านตัวบทกฎหมาย</span>
+                        </a>
+                        <a href="case.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-heading font-medium text-sm backdrop-blur-sm transition-all hover:-translate-y-0.5">
+                            <span>วิเคราะห์กรณีศึกษา</span>
+                        </a>
+                        <a href="test.html" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-heading font-semibold text-sm shadow-md transition-all hover:-translate-y-0.5">
+                            <span>ทำแบบทดสอบ (10 ข้อ)</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- ภาพประกอบหลัก: โล่แห่งการคุ้มครองเด็กและตราชูความยุติธรรม -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-xs sm:max-w-sm animate-float-slow">
+                        <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-2xl" role="img" aria-label="ภาพประกอบการคุ้มครองสิทธิและสวัสดิภาพเด็ก">
+                            <defs>
+                                <linearGradient id="heroShieldGrad" x1="180" y1="28" x2="180" y2="252" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38BDF8" stop-opacity="0.95"/>
+                                    <stop offset="1" stop-color="#1E4B75" stop-opacity="0.95"/>
+                                </linearGradient>
+                                <linearGradient id="heroSunGrad" x1="180" y1="65" x2="180" y2="155" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FDE047"/>
+                                    <stop offset="1" stop-color="#F59E0B"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- วงกลมรัศมีด้านหลัง -->
+                            <circle cx="180" cy="142" r="114" fill="white" fill-opacity="0.08"/>
+                            <circle cx="180" cy="142" r="88" fill="white" fill-opacity="0.08"/>
+                            <!-- ใบไม้แห่งการเติบโตซ้าย-ขวา -->
+                            <path d="M72 204C52 178 54 140 76 116C84 146 86 176 72 204Z" fill="#34D399" fill-opacity="0.75"/>
+                            <path d="M288 204C308 178 306 140 284 116C276 146 274 176 288 204Z" fill="#34D399" fill-opacity="0.75"/>
+                            <!-- โล่คุ้มครองสวัสดิภาพเด็ก -->
+                            <path d="M180 28L264 62V134C264 192 226 232 180 250C134 232 96 192 96 134V62L180 28Z" fill="url(#heroShieldGrad)" stroke="#BAE6FD" stroke-width="3"/>
+                            <path d="M180 42L250 70V132C250 182 218 216 180 233C142 216 110 182 110 132V70L180 42Z" fill="#0F172A" fill-opacity="0.22"/>
+                            <!-- ดวงอาทิตย์และหัวใจแห่งประโยชน์สูงสุดของเด็ก -->
+                            <circle cx="180" cy="108" r="34" fill="url(#heroSunGrad)" fill-opacity="0.25"/>
+                            <circle cx="180" cy="102" r="17" fill="#FEF3C7"/>
+                            <!-- ภาพเงาเด็กและอ้อมกอดผู้ปกครอง -->
+                            <path d="M150 162C150 144 163 132 180 132C197 132 210 144 210 162V178H150V162Z" fill="#F8FAFC"/>
+                            <path d="M132 174C144 156 164 154 180 166C196 154 216 156 228 174C216 196 198 208 180 214C162 208 144 196 132 174Z" fill="#34D399"/>
+                            <!-- ดวงดาวและป้ายกฎหมายลอยรอบข้าง -->
+                            <g transform="translate(36 46)">
+                                <rect width="62" height="40" rx="12" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.3"/>
+                                <path d="M16 15H46M16 24H36" stroke="#E0F2FE" stroke-width="3" stroke-linecap="round"/>
+                            </g>
+                            <g transform="translate(262 184)">
+                                <rect width="66" height="44" rx="12" fill="white" fill-opacity="0.16" stroke="white" stroke-opacity="0.3"/>
+                                <circle cx="22" cy="22" r="9" fill="#34D399"/>
+                                <path d="M18.5 22L21 24.5L26 19.5" stroke="#064E3B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M38 18H54M38 26H50" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+                            <circle cx="302" cy="70" r="6" fill="#FDE047"/>
+                            <circle cx="58" cy="228" r="5" fill="#7DD3FC"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- แดชบอร์ดสรุปความคืบหน้าการเรียนรู้ (ซิงก์จาก localStorage) -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+                <h3 class="font-heading font-bold text-lg sm:text-xl">ความคืบหน้าการเรียนรู้ของคุณ</h3>
+                <button id="openResetModalBtn" type="button" class="text-xs font-medium text-secondary hover:text-rose-600 hover:underline transition-colors">รีเซ็ตข้อมูลทั้งหมด</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- การ์ดสถิติ 1: อ่านตัวบท -->
+                <div class="surface-card bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-semibold text-secondary uppercase">การอ่านตัวบท</span>
+                        <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="statReadText" class="font-heading text-2xl font-bold">0 / 8 <span class="text-sm font-normal text-secondary">มาตรา</span></p>
+                    <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden mt-3">
+                        <div id="statReadBar" class="h-full bg-sky-500 rounded-full transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- การ์ดสถิติ 2: บุ๊กมาร์ก -->
+                <div class="surface-card bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-semibold text-secondary uppercase">มาตราที่บุ๊กมาร์ก</span>
+                        <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="statBookmarkText" class="font-heading text-2xl font-bold">0 <span class="text-sm font-normal text-secondary">มาตรา</span></p>
+                    <p id="statNoteText" class="text-xs text-secondary mt-2.5">บันทึกโน้ตส่วนตัวแล้ว 0 มาตรา</p>
+                </div>
+
+                <!-- การ์ดสถิติ 3: กรณีศึกษา -->
+                <div class="surface-card bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-semibold text-secondary uppercase">กรณีศึกษาที่วิเคราะห์แล้ว</span>
+                        <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="statCaseText" class="font-heading text-2xl font-bold">0 / 6 <span class="text-sm font-normal text-secondary">กรณี</span></p>
+                    <div class="w-full h-2 rounded-full bg-slate-200/80 overflow-hidden mt-3">
+                        <div id="statCaseBar" class="h-full bg-purple-500 rounded-full transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+
+                <!-- การ์ดสถิติ 4: คะแนนแบบทดสอบ -->
+                <div class="surface-card bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-heading font-semibold text-secondary uppercase">คะแนนสอบสูงสุด</span>
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <p id="statQuizText" class="font-heading text-2xl font-bold">- <span class="text-sm font-normal text-secondary">/ 10 คะแนน</span></p>
+                    <p id="statQuizAttempts" class="text-xs text-secondary mt-2.5">ยังไม่เคยทำแบบทดสอบ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ทางเข้า 3 โมดูลหลัก (read.html, case.html, test.html) -->
+        <section class="space-y-4">
+            <div>
+                <h3 class="font-heading font-bold text-lg sm:text-xl">เลือกหมวดการเรียนรู้</h3>
+                <p class="text-secondary text-sm">แบ่งหน้าการทำงานชัดเจนเพื่อความสะดวกในการอ่าน ฝึกวิเคราะห์ และทำข้อสอบ</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- การ์ด 1: read.html พร้อมภาพประกอบ -->
+                <a href="read.html" class="surface-card card-interactive group bg-white rounded-2xl border border-slate-200/80 hover:border-brand-500 overflow-hidden shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-sky-50 via-brand-100/70 to-indigo-100/70 dark:from-sky-950/60 p-4 flex items-center justify-center relative overflow-hidden border-b border-slate-200/60">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/85 text-slate-700 text-[11px] font-mono font-semibold shadow-sm">read.html</span>
+                            <svg viewBox="0 0 220 120" fill="none" class="h-28 w-auto group-hover:scale-105 transition-transform duration-300" aria-hidden="true">
+                                <rect x="28" y="22" width="164" height="82" rx="14" fill="#1E4B75" fill-opacity="0.1"/>
+                                <path d="M46 28C46 23.5817 49.5817 20 54 20H104C108.418 20 112 23.5817 112 28V96C112 91.5817 108.418 88 104 88H54C49.5817 88 46 91.5817 46 96V28Z" fill="#FFFFFF" stroke="#1E4B75" stroke-width="2.5"/>
+                                <path d="M112 28C112 23.5817 115.582 20 120 20H170C174.418 20 178 23.5817 178 28V96C178 91.5817 174.418 88 170 88H120C115.582 88 112 91.5817 112 96V28Z" fill="#F0F9FF" stroke="#1E4B75" stroke-width="2.5"/>
+                                <path d="M60 38H96M60 50H92M60 62H86" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M126 38H162M126 50H156M126 62H148" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M148 16H162V44L155 38L148 44V16Z" fill="#F59E0B"/>
+                                <circle cx="164" cy="78" r="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+                                <path d="M176 90L188 102" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="p-6 pb-4 space-y-2.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-xs font-heading font-semibold">หมวด 2 &amp; หมวด 9</span>
+                            <h4 class="font-heading font-bold text-xl group-hover:text-brand-600 transition-colors">อ่านตัวบทกฎหมาย &amp; บทลงโทษ</h4>
+                            <p class="text-secondary text-sm leading-relaxed">
+                                อ่านเนื้อหาหมวด 2 (มาตรา 22–29) และตารางบทกำหนดโทษหมวด 9 ครบถ้วน พร้อมระบบค้นหาไฮไลต์คำ ปรับขนาดฟอนต์ บุ๊กมาร์ก จดโน้ต และอ่านออกเสียงภาษาไทย
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t border-slate-200/70 flex items-center justify-between text-brand-600 font-heading font-semibold text-sm">
+                        <span>เปิดหน้าอ่านตัวบท</span>
+                        <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </a>
+
+                <!-- การ์ด 2: case.html พร้อมภาพประกอบ -->
+                <a href="case.html" class="surface-card card-interactive group bg-white rounded-2xl border border-slate-200/80 hover:border-purple-500 overflow-hidden shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-purple-50 via-fuchsia-100/60 to-indigo-100/70 p-4 flex items-center justify-center relative overflow-hidden border-b border-slate-200/60">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/85 text-slate-700 text-[11px] font-mono font-semibold shadow-sm">case.html</span>
+                            <svg viewBox="0 0 220 120" fill="none" class="h-28 w-auto group-hover:scale-105 transition-transform duration-300" aria-hidden="true">
+                                <rect x="34" y="24" width="152" height="80" rx="14" fill="#7E22CE" fill-opacity="0.08"/>
+                                <!-- ตราชูความยุติธรรม -->
+                                <path d="M110 22V94M84 94H136" stroke="#6B21A8" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M68 38H152" stroke="#7E22CE" stroke-width="3.5" stroke-linecap="round"/>
+                                <circle cx="110" cy="22" r="5" fill="#F59E0B"/>
+                                <!-- จานชั่งซ้าย -->
+                                <path d="M68 38L54 66H82L68 38Z" stroke="#9333EA" stroke-width="2" fill="#F3E8FF"/>
+                                <path d="M50 66C50 74 58 78 68 78C78 78 86 74 86 66H50Z" fill="#9333EA"/>
+                                <!-- จานชั่งขวา -->
+                                <path d="M152 38L138 66H166L152 38Z" stroke="#9333EA" stroke-width="2" fill="#F3E8FF"/>
+                                <path d="M134 66C134 74 142 78 152 78C162 78 170 74 170 66H134Z" fill="#9333EA"/>
+                                <!-- แฟ้มคดี -->
+                                <rect x="148" y="16" width="38" height="24" rx="8" fill="#FFFFFF" stroke="#A855F7" stroke-width="2"/>
+                                <path d="M156 26H178M156 32H170" stroke="#A855F7" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="p-6 pb-4 space-y-2.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-xs font-heading font-semibold">6 สถานการณ์จริง</span>
+                            <h4 class="font-heading font-bold text-xl group-hover:text-purple-600 transition-colors">กรณีศึกษาวิเคราะห์สถานการณ์</h4>
+                            <p class="text-secondary text-sm leading-relaxed">
+                                ฝึกวิเคราะห์สถานการณ์จำลองใกล้ตัว 6 กรณี เช่น การขายสุรา/บุหรี่ให้เด็ก การโพสต์ภาพเด็กในสื่อ การทอดทิ้งเด็ก และหน้าที่การรายงานของครู พร้อมเฉลยมาตราและโทษ
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t border-slate-200/70 flex items-center justify-between text-purple-600 font-heading font-semibold text-sm">
+                        <span>เปิดหน้ากรณีศึกษา</span>
+                        <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </a>
+
+                <!-- การ์ด 3: test.html พร้อมภาพประกอบ -->
+                <a href="test.html" class="surface-card card-interactive group bg-white rounded-2xl border border-slate-200/80 hover:border-emerald-500 overflow-hidden shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="h-36 bg-gradient-to-br from-emerald-50 via-teal-100/60 to-sky-100/70 p-4 flex items-center justify-center relative overflow-hidden border-b border-slate-200/60">
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/85 text-slate-700 text-[11px] font-mono font-semibold shadow-sm">test.html</span>
+                            <svg viewBox="0 0 220 120" fill="none" class="h-28 w-auto group-hover:scale-105 transition-transform duration-300" aria-hidden="true">
+                                <rect x="64" y="18" width="92" height="86" rx="14" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+                                <rect x="92" y="12" width="36" height="14" rx="7" fill="#059669"/>
+                                <!-- รายการติ๊กถูก -->
+                                <circle cx="84" cy="44" r="7" fill="#D1FAE5"/>
+                                <path d="M81 44L83 46L87.5 41.5" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M98 44H140" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="84" cy="64" r="7" fill="#D1FAE5"/>
+                                <path d="M81 64L83 66L87.5 61.5" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M98 64H134" stroke="#64748B" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="84" cy="84" r="7" fill="#FEF3C7"/>
+                                <path d="M98 84H128" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                                <!-- เหรียญรางวัลด้านข้าง -->
+                                <circle cx="164" cy="76" r="18" fill="#FDE047" stroke="#D97706" stroke-width="2.5"/>
+                                <path d="M164 66L166.8 72L173.2 72.8L168.4 77.2L169.6 83.6L164 80.5L158.4 83.6L159.6 77.2L154.8 72.8L161.2 72L164 66Z" fill="#B45309"/>
+                            </svg>
+                        </div>
+                        <div class="p-6 pb-4 space-y-2.5">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-heading font-semibold">ข้อสอบ 10 ข้อ</span>
+                            <h4 class="font-heading font-bold text-xl group-hover:text-emerald-600 transition-colors">แบบทดสอบทบทวนความเข้าใจ</h4>
+                            <p class="text-secondary text-sm leading-relaxed">
+                                วัดความรู้ด้วยข้อสอบปรนัย 10 ข้อ ครอบคลุมมาตรา 22–29 บทกำหนดโทษมาตรา 78–79 และกฎหมายอาญาที่มีโทษหนักกว่า พร้อมเฉลยละเอียดและลิงก์กลับไปอ่านตัวบท
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t border-slate-200/70 flex items-center justify-between text-emerald-600 font-heading font-semibold text-sm">
+                        <span>เริ่มทำแบบทดสอบ</span>
+                        <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- ทางลัดไปยังแต่ละมาตรา + สายด่วนแจ้งเหตุ -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- สารบัญลัดไปยังมาตราต่าง ๆ ใน read.html -->
+            <div class="lg:col-span-2 surface-card bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg">ทางลัดเข้าสู่แต่ละมาตรา</h3>
+                        <p class="text-secondary text-xs sm:text-sm">คลิกเพื่อเปิดหน้าอ่านและเลื่อนไปยังมาตรานั้นทันที</p>
+                    </div>
+                    <a href="read.html#sec-penalties" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-800 hover:bg-rose-200 text-xs font-heading font-semibold transition-colors shrink-0">
+                        ดูตารางบทลงโทษ (หมวด 9)
+            <!-- การ์ดสายด่วนแจ้งเหตุ (มาตรา 29) พร้อมภาพประกอบ -->
+            <div class="rounded-2xl bg-gradient-to-br from-slate-800 via-brand-900 to-slate-900 text-white p-6 shadow-md flex flex-col justify-between gap-5 relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-amber-400/10 blur-xl pointer-events-none"></div>
+                <div class="space-y-3 relative z-10">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-heading font-semibold">
+                            อ้างอิงมาตรา 29
+                        </span>
+                        <svg viewBox="0 0 64 64" fill="none" class="w-12 h-12 shrink-0" aria-hidden="true">
+                            <circle cx="32" cy="32" r="28" fill="#F59E0B" fill-opacity="0.16"/>
+                            <path d="M32 14L46 20V31C46 40.5 40 47.5 32 51C24 47.5 18 40.5 18 31V20L32 14Z" fill="#FBBF24" fill-opacity="0.25" stroke="#FCD34D" stroke-width="2"/>
+                            <path d="M26 32.5L30 36.5L38.5 27.5" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl">พบเห็นเด็กถูกทารุณกรรมหรือทอดทิ้ง?</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        บุคคลทั่วไปและผู้ประกอบวิชาชีพ (ครู แพทย์ พยาบาล ฯลฯ) มีหน้าที่ช่วยเหลือเบื้องต้นและแจ้งเจ้าหน้าที่โดยมิชักช้า โดยผู้แจ้งโดยสุจริตได้รับความคุ้มครองตามกฎหมาย ไม่ต้องรับผิดทั้งทางแพ่ง อาญา และปกครอง
+                    </p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between bg-white/10 rounded-xl px-4 py-3 border border-white/10">
+                        <div>
+                            <span class="block text-xs text-slate-300">ศูนย์ช่วยเหลือสังคม พม. (24 ชม.)</span>
+                            <span class="font-heading font-bold text-lg tracking-wider text-amber-300">สายด่วน 1300</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-medium">โทรฟรี</span>
+                    </div>
+                    <a href="read.html#sec-29" class="block text-center py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-heading font-medium transition-colors">
+                        อ่านรายละเอียดมาตรา 29 →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ส่วนท้าย -->
+    <footer class="mt-auto border-t border-slate-200/70 py-6 text-center text-xs sm:text-sm text-secondary">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>พระราชบัญญัติคุ้มครองเด็ก พ.ศ. 2546 — หมวด 2 การปฏิบัติต่อเด็ก (มาตรา 22–29) และหมวด 9 บทกำหนดโทษ</p>
+            <p class="mt-1 opacity-80">จัดทำเพื่อการศึกษา ทบทวน และวิเคราะห์กรณีศึกษา</p>
+        </div>
+    </footer>
+
+    <!-- แถบนำทางด้านล่างสำหรับมือถือ (Mobile Bottom Nav) -->
+    <nav class="md:hidden surface-header fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 grid grid-cols-4 py-1.5 px-2" aria-label="เมนูมือถือ">
+        <a href="index.html" class="flex flex-col items-center justify-center py-1 rounded-xl text-brand-600 font-heading font-semibold text-[11px] gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span>หน้าหลัก</span>
+        </a>
+        <a href="read.html" class="flex flex-col items-center justify-center py-1 rounded-xl text-secondary font-heading font-medium text-[11px] gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span>อ่านตัวบท</span>
+        </a>
+        <a href="case.html" class="flex flex-col items-center justify-center py-1 rounded-xl text-secondary font-heading font-medium text-[11px] gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+            <span>กรณีศึกษา</span>
+        </a>
+        <a href="test.html" class="flex flex-col items-center justify-center py-1 rounded-xl text-secondary font-heading font-medium text-[11px] gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>ข้อสอบ</span>
+        </a>
+    </nav>
+
+    <!-- หน้าต่างยืนยันการรีเซ็ตข้อมูล (แทนการใช้ confirm) -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="surface-card bg-white rounded-2xl border border-slate-200/80 max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h4 class="font-heading font-bold text-lg">ยืนยันการรีเซ็ตข้อมูลการเรียนรู้?</h4>
+            <p class="text-secondary text-sm leading-relaxed">
+                การดำเนินการนี้จะล้างสถานะการอ่าน บุ๊กมาร์ก โน้ตส่วนตัว สถานะกรณีศึกษา และสถิติคะแนนสอบทั้งหมดในเบราว์เซอร์นี้
+            </p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300/80 text-sm font-medium hover:bg-slate-100/60 transition-colors">ยกเลิก</button>
+                <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-heading font-medium transition-colors">ล้างข้อมูลทั้งหมด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- กล่องแจ้งเตือน Toast -->
+    <div id="toastContainer" class="fixed bottom-20 md:bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /* =====================================================================
+           สคริปต์หน้าหลัก (index.html) — ซิงก์ข้อมูลร่วมกับ read/case/test
+           ===================================================================== */
+        const STORAGE_KEY = 'child_protection_act_ch2_state_v1';
+
+        const QUICK_SECTIONS = [
+            { id: 'sec-22', num: 'ม.22', title: 'หลักประโยชน์สูงสุดของเด็ก', dot: 'bg-sky-500' },
+            { id: 'sec-23', num: 'ม.23', title: 'หน้าที่ของผู้ปกครอง', dot: 'bg-emerald-500' },
+            { id: 'sec-24', num: 'ม.24', title: 'ผู้มีหน้าที่คุ้มครองในพื้นที่', dot: 'bg-indigo-500' },
+            { id: 'sec-25', num: 'ม.25', title: 'ข้อห้ามผู้ปกครอง (5 ข้อ)', dot: 'bg-amber-500' },
+            { id: 'sec-26', num: 'ม.26', title: 'ข้อห้ามบุคคลทั่วไป (10 ข้อ)', dot: 'bg-rose-500' },
+            { id: 'sec-27', num: 'ม.27', title: 'ห้ามเผยแพร่ข้อมูลเด็กทางสื่อ', dot: 'bg-orange-500' },
+            { id: 'sec-28', num: 'ม.28', title: 'เจ้าหน้าที่เข้าสงเคราะห์/คุ้มครอง', dot: 'bg-teal-500' },
+            { id: 'sec-29', num: 'ม.29', title: 'การแจ้งเหตุและคุ้มครองผู้แจ้ง', dot: 'bg-purple-500' }
+        ];
+
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (err) {
+                return {};
+            }
+        }
+
+        function saveTheme(themeName) {
+            try {
+                const current = loadSavedState();
+                current.theme = themeName;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+            } catch (err) {
+                console.warn(err);
+            }
+        }
+
+        function applyTheme(themeName) {
+            document.body.classList.remove('theme-sepia', 'theme-dark');
+            if (themeName === 'sepia') document.body.classList.add('theme-sepia');
+            if (themeName === 'dark') document.body.classList.add('theme-dark');
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                const active = btn.getAttribute('data-theme') === themeName;
+                btn.className = active
+                    ? 'theme-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-sm transition-all'
+                    : 'theme-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-secondary hover:bg-slate-200/60 transition-all';
+            });
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-slate-800 text-white pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transition-all duration-300 opacity-0 translate-y-2';
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        function renderDashboard() {
+            const saved = loadSavedState();
+            const readIds = Array.isArray(saved.readIds) ? saved.readIds : [];
+            const bookmarkedIds = Array.isArray(saved.bookmarkedIds) ? saved.bookmarkedIds : [];
+            const notes = (saved.notes && typeof saved.notes === 'object') ? saved.notes : {};
+            const completedCases = Array.isArray(saved.completedCases) ? saved.completedCases : [];
+            const bestScore = typeof saved.quizBestScore === 'number' ? saved.quizBestScore : null;
+            const quizAttempts = typeof saved.quizAttempts === 'number' ? saved.quizAttempts : 0;
+
+            // อัปเดตสถิติการอ่าน
+            document.getElementById('statReadText').innerHTML = `${readIds.length} / 8 <span class="text-sm font-normal text-secondary">มาตรา</span>`;
+            document.getElementById('statReadBar').style.width = `${Math.round((readIds.length / 8) * 100)}%`;
+
+            // อัปเดตบุ๊กมาร์กและโน้ต
+            document.getElementById('statBookmarkText').innerHTML = `${bookmarkedIds.length} <span class="text-sm font-normal text-secondary">มาตรา</span>`;
+            const noteCount = Object.keys(notes).filter(k => notes[k] && notes[k].trim()).length;
+            document.getElementById('statNoteText').textContent = `บันทึกโน้ตส่วนตัวแล้ว ${noteCount} มาตรา`;
+
+            // อัปเดตกรณีศึกษา
+            document.getElementById('statCaseText').innerHTML = `${completedCases.length} / 6 <span class="text-sm font-normal text-secondary">กรณี</span>`;
+            document.getElementById('statCaseBar').style.width = `${Math.round((completedCases.length / 6) * 100)}%`;
+
+            // อัปเดตคะแนนสอบ
+            document.getElementById('statQuizText').innerHTML = `${bestScore !== null ? bestScore : '-'} <span class="text-sm font-normal text-secondary">/ 10 คะแนน</span>`;
+            document.getElementById('statQuizAttempts').textContent = quizAttempts > 0
+                ? `ทำแบบทดสอบไปแล้ว ${quizAttempts} ครั้ง`
+                : 'ยังไม่เคยทำแบบทดสอบ';
+
+            // สร้างปุ่มทางลัดไปยังแต่ละมาตราใน read.html
+            const linksContainer = document.getElementById('quickSectionLinks');
+            linksContainer.innerHTML = QUICK_SECTIONS.map(sec => {
+                const isRead = readIds.includes(sec.id);
+                const isBookmarked = bookmarkedIds.includes(sec.id);
+                return `
+                    <a href="read.html#${sec.id}" class="surface-subtle flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200/80 hover:border-brand-500 transition-colors group">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0 ${sec.dot}"></span>
+                            <span class="font-heading font-bold text-sm shrink-0 group-hover:text-brand-600">${sec.num}</span>
+                            <span class="text-sm text-secondary truncate">${sec.title}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0 text-xs">
+                            ${isBookmarked ? '<span class="text-amber-500" title="บุ๊กมาร์ก">★</span>' : ''}
+                            ${isRead ? '<span class="text-emerald-600 font-bold" title="อ่านแล้ว">✓</span>' : '<span class="text-slate-400">→</span>'}
+                        </div>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const saved = loadSavedState();
+            applyTheme(saved.theme || 'light');
+            renderDashboard();
+
+            // สลับโหมดสี
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.getAttribute('data-theme');
+                    applyTheme(theme);
+                    saveTheme(theme);
+                });
+            });
+
+            // จัดการ Modal รีเซ็ตข้อมูล
+            const modal = document.getElementById('resetModal');
+            document.getElementById('openResetModalBtn').addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+            document.getElementById('cancelResetBtn').addEventListener('click', () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+            document.getElementById('confirmResetBtn').addEventListener('click', () => {
+                try {
+                    const theme = loadSavedState().theme || 'light';
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ theme }));
+                } catch (err) {
+                    console.warn(err);
+                }
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                renderDashboard();
+                showToast('ล้างข้อมูลความคืบหน้าทั้งหมดเรียบร้อยแล้ว');
+            });
+        });
+    </script>
+</body>
+</html>
